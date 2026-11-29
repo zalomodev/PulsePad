@@ -15,7 +15,7 @@ Abre **Ayuda → Configurar voz y música**, o **Activar para juegos**. En Ajust
 
 ## 2. Mezcla
 
-Habla normalmente y revisa el medidor de voz. Empieza con envío bajo (10% por defecto) y deja la música debajo de tu voz. Subir todo puede saturar el dispositivo. Mantén auriculares como salida local. No selecciones el micrófono virtual como fuente de tu voz física.
+Habla normalmente y revisa el medidor de voz. Usa **Al juego** para la música que reciben los demás (80% inicial, hasta 200% para fuentes bajas). **Solo yo** controla tus audífonos por separado (25% inicial): bajarlo o pulsar el botón de audífonos no baja el envío. Tu voz mantiene su propio control. Si distorsiona, baja el envío. El antiguo envío predeterminado del 10% se ajusta al 80% al actualizar; los demás niveles guardados se conservan, incluido cero. No selecciones el micrófono virtual como fuente de tu voz física.
 
 ## 3. Graba y escucha
 

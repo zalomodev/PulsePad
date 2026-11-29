@@ -1,6 +1,6 @@
 {
   "name": "pulsepad",
-  "version": "1.2.0-beta.1",
+  "version": "1.2.0-beta.2",
   "private": true,
   "description": "Local soundboard with voice mixing, game routing and English/Spanish UI",
   "author": "Christian / zalomodev",
@@ -12,7 +12,8 @@
     "dist": "electron-builder --win nsis zip --x64 --publish never",
     "test:codecs": "node scripts/codec-test.cjs",
     "test:features": "node scripts/features-test.cjs",
-    "test:auto-clean": "node scripts/auto-clean-test.cjs"
+    "test:auto-clean": "node scripts/auto-clean-test.cjs",
+    "test:headphones": "node scripts/headphones-test.cjs"
   },
   "devDependencies": {
     "acorn": "^8.19.0",

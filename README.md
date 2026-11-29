@@ -60,4 +60,6 @@ The app uses Electron's decoder and ships no FFmpeg binary. `ffmpeg-static` is d
 
 ## 1.2 beta: Spotify + Clean
 
-[Try the beta](https://github.com/zalomodev/PulsePad/releases/tag/v1.2.0-beta.1) for Spotify desktop metadata suggestions and separate Clean copies of local files. Spotify shortcuts play externally, without OAuth or downloads. Automatic Clean is off by default, uses only zero-cost OpenCode models and never falls back to paid models. The current live test hit a free quota limit; manual word selection and local rendering remain available. Read the [full English guide](docs/SPOTIFY-CLEAN.en.md).
+[Try the beta](https://github.com/zalomodev/PulsePad/releases/tag/v1.2.0-beta.2) for Spotify desktop metadata suggestions and separate Clean copies of local files. Spotify shortcuts play externally, without OAuth or downloads. Automatic Clean is off by default, uses only zero-cost OpenCode models and never falls back to paid models. The current live test hit a free quota limit; manual word selection and local rendering remain available. Read the [full English guide](docs/SPOTIFY-CLEAN.en.md).
+
+Beta 2 adds independent **To game** and **Only me** volumes, local headphone mute, music-only send up to 200%, and isolated output recovery. `npm run test:headphones` measures real Web Audio streams and tests destination failures; it does not measure game reception.

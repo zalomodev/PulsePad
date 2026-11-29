@@ -15,7 +15,7 @@ Open **Guide → Set up voice and music**, or **Enable for games**. In Audio set
 
 ## 2. Mix
 
-Speak normally and check the voice meter. Start with a low send level (10% by default), then bring music under your voice. Turning everything up may distort the virtual device. Keep headphones selected for local listening. Never select the virtual mic as your physical voice source.
+Speak normally and check the voice meter. **To game** adjusts the music other people receive (80% initially, up to 200% for quiet sources). **Only me** adjusts your headphones independently (25% initially): lowering it or pressing the headphone button does not lower the send. Your voice has its own control. Lower send if it distorts. The legacy default send of 10% migrates to 80% on update; other saved levels, including zero, are preserved. Never select the virtual mic as your physical voice source.
 
 ## 3. Record and listen
 

@@ -277,5 +277,18 @@
   "La cuota gratuita de OpenCode está agotada. Inténtalo más tarde. No se usó un modelo de pago.": "OpenCode free quota is exhausted. Try later. No paid model was used.",
   "Idioma del audio": "Audio language",
   "Detección automática": "Automatic detection",
-  "Revisar": "Review"
+  "Revisar": "Review",
+  "Al juego": "To game",
+  "Solo yo": "Only me",
+  "Música enviada al juego": "Music sent to game",
+  "Activar o silenciar mi escucha": "Enable or mute my listening",
+  "Volumen de mis audífonos": "My headphone volume",
+  "Solo yo · audífonos": "Only me · headphones",
+  "Volumen local de audífonos": "Local headphone volume",
+  "Baja tu escucha sin cambiar el volumen que recibe el juego. El botón de audífonos silencia solo tu escucha.": "Lower your listening volume without changing what the game receives. The headphone button mutes only your listening.",
+  "Música al juego": "Music to game",
+  "El envío ajusta solo la música: tu voz tiene su propio nivel. Para escucharte la música más baja, usa Solo yo. Si distorsiona, baja el envío.": "Send adjusts only the music: your voice has its own level. Use Only me to hear music more quietly. Lower send if it distorts.",
+  "No se pudo abrir la salida de audífonos. Revisa el dispositivo de escucha.": "Could not open the headphone output. Check your listening device.",
+  "No se pudo abrir la salida al juego. Revisa el cable virtual.": "Could not open the game output. Check the virtual cable.",
+  "No hay una salida de audio activa. Activa los audífonos o el envío al juego.": "No audio output is active. Enable headphones or game send."
 }

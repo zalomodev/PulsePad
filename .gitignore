@@ -29,5 +29,6 @@ ui-test.cjs
 test.cjs
 
 release-next/
+release-headphones/
 __pycache__/
 *.pyc
