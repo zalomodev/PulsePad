@@ -34,3 +34,4 @@ __pycache__/
 *.pyc
 
 release-rework/
+release-1.3/

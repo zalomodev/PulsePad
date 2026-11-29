@@ -1,4 +1,5 @@
 /* PulsePad workspace: compact library, quiet surfaces, always-visible mixer. */
+#toast{pointer-events:none}
 :root{--green:#b7a6ff;--line:#292934;--muted:#92929f;background:#141418;color:#eeeeF3}
 body{grid-template-columns:184px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);font-size:12px}
 button,select,input:not([type=range]):not([type=checkbox]){border-radius:7px}
