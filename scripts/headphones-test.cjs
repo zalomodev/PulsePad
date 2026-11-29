@@ -7,7 +7,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
  const launch=()=>_electron.launch(process.env.PULSEPAD_PACKAGED?{executablePath:process.env.PULSEPAD_EXE||path.resolve('release-next/win-unpacked/PulsePad.exe'),env}:{args:[path.resolve('.')],env});
  let app=await launch();
  try{
-  let page=await app.firstWindow();await page.waitForFunction(()=>document.querySelector('#profile-select').options.length);
+  let page=await app.firstWindow();await require('./test-audio.cjs')(page);await page.waitForFunction(()=>document.querySelector('#profile-select').options.length);
   assert.equal(await page.locator('#quick-value').innerText(),'80%');assert.equal(await page.locator('#quick-monitor-value').innerText(),'25%');
   await page.locator('#quick-volume').fill('90');await page.locator('#quick-volume').dispatchEvent('input');
   await page.locator('#quick-monitor').fill('12');await page.locator('#quick-monitor').dispatchEvent('input');

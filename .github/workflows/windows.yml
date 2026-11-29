@@ -9,6 +9,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      PULSEPAD_HEADLESS_AUDIO: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

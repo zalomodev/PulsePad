@@ -7,7 +7,7 @@ const {_electron}=require('playwright'),fs=require('node:fs/promises'),path=requ
  const env={...process.env,PULSEPAD_DATA:root};delete env.ELECTRON_RUN_AS_NODE;
  const app=await _electron.launch(process.env.PULSEPAD_PACKAGED?{executablePath:process.env.PULSEPAD_EXE,env}:{args:[path.resolve('.')],env});
  try{
-  const page=await app.firstWindow();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.waitForFunction(()=>document.querySelectorAll('.card').length===80);
+  const page=await app.firstWindow();await require('./test-audio.cjs')(page);const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.waitForFunction(()=>document.querySelectorAll('.card').length===80);
   assert.equal(await page.locator('[data-id="demo-0"]').getAttribute('data-sound-icon'),'smile');assert.equal(await page.locator('[data-id="demo-2"]').getAttribute('data-sound-icon'),'cloud');
   const result=await page.evaluate(async()=>{
    const {SoundEngine}=await import('./engine.js');const engine=new SoundEngine(()=>{},()=>{});engine.broadcast=true;engine.cableId='default';

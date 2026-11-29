@@ -21,3 +21,5 @@ This addresses a plausible buffering path for the reported temporary acceleratio
 Tests check real Web Audio stream levels, a 440 Hz tone in the second output context before/after suspension, media-time progression during repeated routing, 1× rate enforcement, pause/seek, isolated output errors, saved profiles and an 80-sound library at the minimum window size. An additional local probe of the real CABLE Input → CABLE Output bridge captured the reference tone at 439.45 Hz, RMS 0.0807 and 48 kHz (440 Hz source). This establishes signal through VB-CABLE on this PC; it does not verify physical microphone quality or reception in a running game. If a game cuts music, check its noise suppression, automatic gain, sensitivity and push-to-talk settings, then compare with the local virtual-mic recording.
 
 The application includes its own SVG/PNG/ICO brand asset, window icon, executable icon, installer icon and favicon. Builds remain unsigned. Library files and profile settings are preserved.
+
+Hosted CI uses explicit silent output devices because the runner has no physical audio endpoint. The local device and VB-CABLE checks are separate from that CI path.
