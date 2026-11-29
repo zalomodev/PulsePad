@@ -34,7 +34,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
    engine.speakerId='default';engine.outputs[0].setSinkId=async()=>{};engine.cableId='missing-cable';engine.outputs[1].setSinkId=async()=>{throw new Error('Injected disconnected cable');};const failedSend=await engine.route();
    engine.outputs[1].setSinkId=async()=>{};engine.cableId='default';await engine.route();await ctx.suspend();await engine.init();const resumed=ctx.state;
    osc.stop();voice.stop();engine.monitor=false;engine.broadcast=false;await engine.route();let noOutput=false;try{await engine.play({id:'silent',name:'test',url:'',volume:1});}catch(error){noOutput=/salida|output/.test(error.message);}
-   await ctx.close();return {baseline,quieter,mutedLocal,mutedSend,voiceAtZero,voiceAtBoost,failedMonitor,failedSend,resumed,noOutput,warnings};
+   await Promise.all([ctx.close(),engine.sendContext.close()]);return {baseline,quieter,mutedLocal,mutedSend,voiceAtZero,voiceAtBoost,failedMonitor,failedSend,resumed,noOutput,warnings};
   });
   const near=(a,b)=>assert.ok(Math.abs(a-b)<Math.max(.001,Math.abs(b)*.15),`${a} differs from ${b}`);
   assert.ok(result.baseline[1]>result.baseline[0]*2.5);near(result.quieter[0]/result.baseline[0],.2);near(result.quieter[1],result.baseline[1]);

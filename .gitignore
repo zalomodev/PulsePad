@@ -32,3 +32,5 @@ release-next/
 release-headphones/
 __pycache__/
 *.pyc
+
+release-rework/

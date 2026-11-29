@@ -60,6 +60,10 @@ La app usa el decodificador de Electron y no incluye FFmpeg. `ffmpeg-static` es 
 
 ## Beta 1.2: Spotify + Clean
 
-[Prueba la beta](https://github.com/zalomodev/PulsePad/releases/tag/v1.2.0-beta.2) con sugerencias de la app de Spotify y copias Clean separadas para archivos locales. Los accesos reproducen externamente, sin OAuth ni descargas. El automático empieza apagado, solo admite modelos de coste cero de OpenCode y nunca cambia a uno de pago. La prueba real encontró cuota gratuita agotada; el marcado manual y la edición local siguen disponibles. Lee la [guía completa en español](docs/SPOTIFY-CLEAN.es.md).
+[Prueba la beta](https://github.com/zalomodev/PulsePad/releases/tag/v1.3.0-beta.1) con sugerencias de la app de Spotify y copias Clean separadas para archivos locales. Los accesos reproducen externamente, sin OAuth ni descargas. El automático empieza apagado, solo admite modelos de coste cero de OpenCode y nunca cambia a uno de pago. La prueba real encontró cuota gratuita agotada; el marcado manual y la edición local siguen disponibles. Lee la [guía completa en español](docs/SPOTIFY-CLEAN.es.md).
 
 La beta 2 añade volúmenes independientes **Al juego** y **Solo yo**, silencio local de audífonos, envío de música hasta 200% y recuperación de salidas por separado. `npm run test:headphones` mide señales reales de Web Audio y fallos de salida; no mide la recepción en juegos.
+
+## Beta 1.3: biblioteca compacta y audio directo
+
+Pads/lista compactos, iconos locales según el nombre, mezclador permanente de música/audífonos/voz, Voz clara opcional e iconos de app/ejecutable/favicon. Las salidas en vivo ahora usan Web Audio directamente. Pasaron las pruebas de velocidad normal, niveles e interfaz; el fallo intermitente reportado y la recepción en juegos siguen sin verificarse. [Detalles y configuración](docs/AUDIO-UI.es.md).

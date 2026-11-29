@@ -4,6 +4,7 @@ import {t as tr,captureDocument,setLanguage,getLanguage} from './i18n.js';
 import {installGuide} from './guide.js';
 import {icon,labelIcon,decorateIcons} from './icons.js';
 import {SoundEngine} from './engine.js';
+import {soundIdentity} from './sound-icons.js';
 const $=id=>document.getElementById(id);
 let featureUI;
 let state={tracks:[],settings:{}},view='all',editId=null,toastTimer,focused=null,busy=false;
@@ -14,6 +15,7 @@ const engine=new SoundEngine(()=>{render();updatePlayer()},toast);
 const safe=fn=>async(...args)=>{try{return await fn(...args)}catch(e){toast(e.message||String(e));}};
 function button(text,cls,action,label){const b=document.createElement('button');b.textContent=text;b.className=cls;b.onclick=safe(action);if(label){b.title=label;b.setAttribute('aria-label',label)}if(cls.startsWith('star')){labelIcon(b,'star');b.setAttribute('aria-pressed',String(cls.includes('selected')))}else if(text==='···')labelIcon(b,'more');return b;}
 function render(){
+  const scroll=$('grid').scrollTop;
   $('count').textContent=state.tracks.length;
   document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
   $('heading').textContent=view==='all'?tr("Tu música."):view==='favorites'?tr("Tus favoritos."):view==='clean'?tr('Versiones Clean'):view==='spotify'?'Spotify':view;
@@ -27,15 +29,17 @@ function render(){
   $('visible-count').textContent=tracks.length===1?tr('1 sonido'):tr('{count} sonidos',{count:tracks.length});
   $('grid').hidden=tracks.length===0;
   $('grid').replaceChildren(...tracks.map(t=>{
-    const active=engine.active.has(t.id),card=document.createElement('article');card.className='card'+(active?' playing':'');card.style.setProperty('--accent',colors[t.color%6]);card.dataset.id=t.id;
+    const identity=soundIdentity(t),active=engine.active.has(t.id),card=document.createElement('article');card.className='card'+(active?' playing':'');card.style.setProperty('--accent',colors[identity.tone]);card.dataset.id=t.id;card.dataset.soundIcon=identity.icon;
     const play=button('','pad-play',()=>playTrack(t),tr("Reproducir ")+t.name);
     const icon=document.createElement('span');icon.className='pad-icon';icon.appendChild(svgIcon(active?'stop':'play'));
+    const avatar=document.createElement('span');avatar.className='sound-avatar';avatar.appendChild(svgIcon(identity.icon));play.append(avatar);
     const title=document.createElement('strong');title.textContent=t.name;title.title=t.name;
-    const detail=document.createElement('small');detail.textContent=t.kind==='spotify'?tr('Spotify · reproducción externa'):(t.cleanOf?tr('Clean · revisar')+' · ':'')+t.format+' · '+t.category;play.append(icon,title,detail);const wave=document.createElement('span');wave.className='clip-wave';wave.setAttribute('aria-hidden','true');for(let n=0;n<24;n++){const bar=document.createElement('i');bar.style.height=(5+Math.abs(Math.sin(n*1.7+t.name.length))*19)+'px';wave.append(bar)}play.append(wave);card.append(play);
+    const detail=document.createElement('small');detail.textContent=t.kind==='spotify'?tr('Spotify · reproducción externa'):(t.cleanOf?tr('Clean · revisar')+' · ':'')+t.format+' · '+t.category;play.append(icon,title,detail);card.append(play);
     if(t.loop){const loop=document.createElement('span');loop.className='loop-mark';loop.appendChild(svgIcon('loop'));card.append(loop)}
     const actions=document.createElement('div');actions.className='card-actions';const key=document.createElement('kbd');key.textContent=t.hotkey?t.hotkey.replace('CommandOrControl','Ctrl').replaceAll('+',' + '):tr("Sin atajo");
     actions.append(button(t.favorite?'★':'☆','star'+(t.favorite?' selected':''),async()=>{state=await window.pad.update(t.id,{favorite:!t.favorite});render()},tr("Favorito")),key,button('···','',()=>featureUI.openActions(t),tr('Opciones de ')+t.name));card.append(actions);return card;
   }));
+  $('grid').scrollTop=scroll;
   $('empty').hidden=tracks.length>0;
   $('empty').querySelector('h2').textContent=state.tracks.length?tr("No hay sonidos en esta vista"):tr("Tu primer sonido empieza aquí");
   $('empty').querySelector('p').textContent=state.tracks.length?tr("Prueba otra búsqueda, colección o añade un favorito."):tr("Arrastra música o efectos a esta ventana. También puedes extraer el audio de tus vídeos.");
@@ -64,14 +68,16 @@ function time(value){if(!Number.isFinite(value))return '0:00';return Math.floor(
 function updatePlayer(){const p=current();$('player').hidden=!p;if(!p)return;$('now-name').textContent=p.track.name;$('now-detail').textContent=(p.audio.paused?tr("En pausa"):tr("Reproduciendo"))+(p.audio.loop?tr(" · Bucle"):'');labelIcon($('pause'),p.audio.paused?'play':'pause');$('pause').setAttribute('aria-label',p.audio.paused?tr("Reanudar"):tr("Pausar"));$('time').textContent=time(p.audio.currentTime);$('duration').textContent=time(p.audio.duration);if(document.activeElement!==$('seek'))$('seek').value=Number.isFinite(p.audio.duration)?p.audio.currentTime/p.audio.duration*1000:0;}
 $('pause').onclick=safe(async()=>{const p=current();if(!p)return;p.audio.paused?await p.audio.play():p.audio.pause();updatePlayer();});
 $('seek').oninput=()=>{const p=current();if(p&&Number.isFinite(p.audio.duration))p.audio.currentTime=Number($('seek').value)/1000*p.audio.duration;};
-setInterval(()=>{updatePlayer();$('meter-fill').style.width=Math.min(100,engine.level()*100)+'%';},80);
-async function saveSettings(){state.settings={...state.settings,audioMixVersion:2,master:Number($('master').value),voice:Number($('mic-volume').value),send:Number($('send-volume').value),monitorVolume:Number($('monitor-volume').value),monitor:$('monitor').checked,speakers:$('speakers').value,cable:$('cable').value,microphone:$('microphone').value,exclusive:$('exclusive').checked};for(const id of ['speakers','cable','microphone'])state.settings[id+'Label']=$(id).selectedOptions[0]?.text||'';await window.pad.settings(state.settings);}
+setInterval(()=>{updatePlayer();$('meter-fill').style.width=Math.min(100,engine.level(engine.sendMeter)*100)+'%';$('quick-voice-level').style.width=Math.min(100,engine.level(engine.voiceMeter)*100)+'%';$('connection-state').textContent=tr(engine.routeState.broadcast?'Enviando al juego':'Sin envío al juego');$('connection-state').classList.toggle('live',engine.routeState.broadcast);},80);
+async function saveSettings(){state.settings={...state.settings,audioMixVersion:2,master:Number($('master').value),voice:Number($('mic-volume').value),send:Number($('send-volume').value),monitorVolume:Number($('monitor-volume').value),voiceClarity:$('voice-clarity').checked,monitor:$('monitor').checked,speakers:$('speakers').value,cable:$('cable').value,microphone:$('microphone').value,exclusive:$('exclusive').checked};for(const id of ['speakers','cable','microphone'])state.settings[id+'Label']=$(id).selectedOptions[0]?.text||'';await window.pad.settings(state.settings);}
 let saveTimer;function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(safe(saveSettings),200);}
 $('master').oninput=()=>{engine.setVolume(Number($('master').value)/100);$('master-value').textContent=$('master').value+'%';scheduleSave();};
-$('mic-volume').oninput=()=>{engine.setVoiceVolume(Number($('mic-volume').value)/100);scheduleSave();};
+$('mic-volume').oninput=()=>{engine.setVoiceVolume(Number($('mic-volume').value)/100);$('mic-value').textContent=$('mic-volume').value+'%';syncListening();scheduleSave();};
+$('voice-clarity').onchange=()=>{engine.setVoiceClarity($('voice-clarity').checked);scheduleSave();};
 $('send-volume').oninput=()=>{engine.setSendVolume(Number($('send-volume').value)/100);$('send-value').textContent=$('send-volume').value+'%';syncListening();scheduleSave();};
 $('monitor-volume').oninput=()=>{engine.setMonitorVolume(Number($('monitor-volume').value)/100);$('monitor-value').textContent=$('monitor-volume').value+'%';syncListening();scheduleSave();};
 function syncListening(){
+ $('quick-voice').value=$('mic-volume').value;$('quick-voice-value').textContent=$('mic-volume').value+'%';$('quick-mic').setAttribute('aria-pressed',String($('mic').checked));
  $('quick-volume').value=$('send-volume').value;$('quick-value').textContent=$('send-volume').value+'%';
  $('quick-monitor').value=$('monitor-volume').value;$('quick-monitor-value').textContent=$('monitor-volume').value+'%';
  $('headphone-mode').setAttribute('aria-pressed',String($('monitor').checked));
@@ -87,8 +93,8 @@ async function route(){
 }
 for(const id of ['monitor','speakers','broadcast','cable'])$(id).onchange=safe(route);
 async function setMic(){
-  try{await engine.microphone($('mic').checked,$('microphone').value);await refreshDevices();await saveSettings();}
-  catch(e){$('mic').checked=false;throw new Error(tr("No se pudo abrir el micrófono: ")+e.message);}
+  try{await engine.microphone($('mic').checked,$('microphone').value);await refreshDevices();syncListening();await saveSettings();}
+  catch(e){$('mic').checked=false;syncListening();throw new Error(tr("No se pudo abrir el micrófono: ")+e.message);}
 }
 $('mic').onchange=$('microphone').onchange=safe(setMic);
 async function refreshDevices(){
@@ -114,7 +120,7 @@ navigator.mediaDevices.addEventListener('devicechange',safe(async()=>{await refr
 for(let i=0;i<27;i++){const bar=document.createElement('i');bar.style.height=(15+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*90)+'px';document.querySelector('.hero-wave').append(bar);}
 captureDocument();
 async function boot(){state=await window.pad.state();setLanguage(state.language||getLanguage());decorateIcons();await applySettings();return;}
-async function applySettings(){const s=state.settings||{};$('sort').value=s.sort||'added';$('master').value=s.master??80;$('mic-volume').value=s.voice??80;$('send-volume').value=s.audioMixVersion===2?(s.send??80):((s.send??10)===10?80:s.send);$('monitor-volume').value=s.monitorVolume??25;$('monitor-value').textContent=$('monitor-volume').value+'%';engine.setMonitorVolume(Number($('monitor-volume').value)/100);$('send-value').textContent=$('send-volume').value+'%';engine.setSendVolume(Number($('send-volume').value)/100);$('monitor').checked=s.monitor??true;$('exclusive').checked=s.exclusive??true;engine.setVolume(Number($('master').value)/100);engine.setVoiceVolume(Number($('mic-volume').value)/100);$('master-value').textContent=$('master').value+'%';for(const id of ['speakers','cable','microphone'])$(id).value='';await refreshDevices();await route();render();syncListening();const failed=await window.pad.shortcuts();if(failed.length)toast(tr("Atajos ocupados por otra app: ")+failed.join(', '));}
+async function applySettings(){const s=state.settings||{};$('sort').value=s.sort||'added';$('voice-clarity').checked=s.voiceClarity??true;engine.setVoiceClarity($('voice-clarity').checked);$('master').value=s.master??80;$('mic-volume').value=s.voice??80;$('mic-value').textContent=$('mic-volume').value+'%';$('send-volume').value=s.audioMixVersion===2?(s.send??80):((s.send??10)===10?80:s.send);$('monitor-volume').value=s.monitorVolume??25;$('monitor-value').textContent=$('monitor-volume').value+'%';engine.setMonitorVolume(Number($('monitor-volume').value)/100);$('send-value').textContent=$('send-volume').value+'%';engine.setSendVolume(Number($('send-volume').value)/100);$('monitor').checked=s.monitor??true;$('exclusive').checked=s.exclusive??true;engine.setVolume(Number($('master').value)/100);engine.setVoiceVolume(Number($('mic-volume').value)/100);$('master-value').textContent=$('master').value+'%';for(const id of ['speakers','cable','microphone'])$(id).value='';await refreshDevices();await route();render();syncListening();const failed=await window.pad.shortcuts();if(failed.length)toast(tr("Atajos ocupados por otra app: ")+failed.join(', '));}
 safe(boot)();
 
 
@@ -124,6 +130,8 @@ $('settings-close').onclick=$('settings-backdrop').onclick=()=>settingsPanel(fal
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('settings-open')){e.stopImmediatePropagation();settingsPanel(false);}},true);
 $('quick-stop').onclick=stopAll;
 $('quick-volume').oninput=()=>{$('send-volume').value=$('quick-volume').value;$('send-volume').oninput();};
+$('quick-voice').oninput=()=>{$('mic-volume').value=$('quick-voice').value;$('mic-volume').oninput();};
+$('quick-mic').onclick=safe(async()=>{$('mic').checked=!$('mic').checked;await setMic();});
 $('quick-monitor').oninput=()=>{$('monitor-volume').value=$('quick-monitor').value;$('monitor-volume').oninput();};
 $('headphone-mode').onclick=safe(async()=>{$('monitor').checked=!$('monitor').checked;await route();if(engine.ctx)await engine.init();});
 function gameStatus(enabled){$('game-title').textContent=enabled?tr("Listo para jugar"):tr("Tu música también juega");$('game-info').textContent=enabled?tr("Música + tu voz → micrófono del juego. Usa los atajos de cada tarjeta."):tr("Configura el micrófono de Windows, tu voz y la música automáticamente.");labelIcon($('game-setup'),enabled?'check':'game',enabled?tr("Configurar de nuevo"):tr("Activar para juegos"));document.querySelector('.game-panel').classList.toggle('connected',enabled);$('game-restore').hidden=!enabled;}

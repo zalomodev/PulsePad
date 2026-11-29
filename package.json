@@ -1,6 +1,6 @@
 {
   "name": "pulsepad",
-  "version": "1.2.0-beta.2",
+  "version": "1.3.0-beta.1",
   "private": true,
   "description": "Local soundboard with voice mixing, game routing and English/Spanish UI",
   "author": "Christian / zalomodev",
@@ -13,7 +13,8 @@
     "test:codecs": "node scripts/codec-test.cjs",
     "test:features": "node scripts/features-test.cjs",
     "test:auto-clean": "node scripts/auto-clean-test.cjs",
-    "test:headphones": "node scripts/headphones-test.cjs"
+    "test:headphones": "node scripts/headphones-test.cjs",
+    "test:stability": "node scripts/stability-test.cjs"
   },
   "devDependencies": {
     "acorn": "^8.19.0",
@@ -40,13 +41,17 @@
         "nsis",
         "zip"
       ],
-      "signAndEditExecutable": false
+      "signAndEditExecutable": true,
+      "icon": "src/assets/pulsepad.ico",
+      "signExecutable": false
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "PulsePad-${version}-Setup.${ext}"
+      "artifactName": "PulsePad-${version}-Setup.${ext}",
+      "installerIcon": "src/assets/pulsepad.ico",
+      "uninstallerIcon": "src/assets/pulsepad.ico"
     },
     "artifactName": "PulsePad-${version}-win-x64.${ext}",
     "extraFiles": [

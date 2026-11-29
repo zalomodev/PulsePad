@@ -59,6 +59,7 @@ async function storeAudio(token,bytes){
  const track={id,file,name:source.name,format:source.format,volume:.8,loop:false,favorite:false,category:state.language==='en'?'Sounds':'Sonidos',hotkey:key||'',color:state.tracks.length%6};state.tracks.push(track);
  if(shortcuts().includes(key))track.hotkey='';await save();approvedSources.delete(token);features?.onImport(track);
 }
+app.setAppUserModelId('local.christian.pulsepad');
 app.whenReady().then(async()=>{
   if(!primary)return;
   root=app.getPath('userData');
@@ -124,7 +125,7 @@ app.whenReady().then(async()=>{
   ipcMain.handle('cable',()=>shell.openExternal('https://vb-audio.com/Cable/'));
   ipcMain.handle('shortcuts',()=>shortcuts());
   ipcMain.handle('game-audio',(_,action,bridge)=>{if(!['enable','restore','status'].includes(action)||!['steam','cable'].includes(bridge||'steam'))throw new Error(tr("Acción inválida"));return gameAudio(action,bridge)});
-  win=new BrowserWindow({width:state.window?.width||1250,height:state.window?.height||830,minWidth:950,minHeight:650,backgroundColor:'#101114',title:'PulsePad',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
+  win=new BrowserWindow({icon:path.join(__dirname,'src','assets','pulsepad.png'),width:state.window?.width||1250,height:state.window?.height||830,minWidth:950,minHeight:650,backgroundColor:'#101114',title:'PulsePad',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
   win.on('resize',()=>{if(!win.isMaximized()){const {width,height}=win.getBounds();state.window={width,height};save();}});
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   win.webContents.on('will-navigate',e=>e.preventDefault());

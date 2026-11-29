@@ -1,5 +1,14 @@
 import {t} from './i18n.js';
 const paths={
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3M8 8h.01M16 8h.01"/>',
+sparkles:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/>',
+bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+horn:'<path d="m4 9 14-5v16L4 15ZM4 9v6H2V9ZM8 16l1 5h4l-1-4M21 8h1m-1 8h1"/>',
+cloud:'<path d="M7 18a5 5 0 1 1 1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7Z"/>',
+flame:'<path d="M12 2c3 7-4 8-1 13 2-1 3-3 3-5 5 3 6 6 4 9-3 5-11 4-13-1C2 11 10 9 12 2Z"/>',
+piano:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M7 4v8h4V4m2 0v8h4V4"/>',
+drum:'<ellipse cx="12" cy="7" rx="9" ry="4"/><path d="M3 7v10c0 5 18 5 18 0V7M6 10l3 10m6 0 3-10M8 2l8 3"/>',
+cat:'<path d="m4 10 1-7 6 4h2l6-4 1 7c5 13-21 13-16 0ZM8 13h.01M16 13h.01m-6 4h4M2 15l5 1m10 0 5-1"/>',
 list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
 play:'<path d="m8 5 11 7-11 7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
 music:'<path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
